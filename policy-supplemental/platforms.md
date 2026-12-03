@@ -10,6 +10,7 @@
 | linux-generic32  |        | Debian 11           |        | x86          |        | gcc 10                               |
 | linux-aarch64    |        | Amazon Linux 2023   |        | AArch64 (Graviton4) |        | gcc 11                               |
 | BSD-x86\_64      |        | FreeBSD 13.0        |        | x86\_64      |        | Clang 11                             |
+| solaris64-sparcv9-gcc |        | Solaris 11.4        |        | Sparc V9 64 bit (SPARC M8) |        | gcc 15                               |
 | VC-WIN64A        |        | Windows 10          |        | x86\_64      |        | Visual Studio 2019 Community Edition |
 | VC-WIN32         |        | Windows 10          |        | x86          |        | Visual Studio 2019 Community Edition |
 | mingw64          |        | Windows 10          |        | x86\_64      |        | MinGW (64 bit) and MSYS2             |
