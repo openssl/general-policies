@@ -3,9 +3,10 @@
 ## Overview
 
 OpenSSL welcomes contributions from all developers, including those who use
-AI-assisted coding tools. This policy sets out the rules for using such tools
-when creating commits for submission to OpenSSL. It applies to anyone that
-creates such commits (including both project committers and non-committers).
+AI-assisted code generation tools. This policy sets out the rules for using
+such tools when creating commits for submission to OpenSSL. It applies to
+anyone that creates such commits (including both project committers and
+non-committers).
 
 This policy applies to all public OpenSSL repositories, including all
 repositories under [https://github.com/openssl](https://github.com/openssl).
@@ -20,14 +21,14 @@ legal clarity of its codebase.
 If a **non-trivial portion** of your submission has been created using an
 AI tool, you must:
 
-1. **declare it in your commit message** using an `Assisted-by` trailer, and
+1. **disclose your use in your PR description or in a PR comment** at least as a simple sentence or two, and
 2. **have signed a Contributor License Agreement (CLA) that includes the AI clauses.**
 
 Both requirements apply together. Neither alone is sufficient.
 
 ---
 
-## 1. Declaring AI Contributions
+## 1. Disclosing AI Contributions
 
 ### What counts as "non-trivial"?
 
@@ -36,37 +37,32 @@ has generated meaningful code, logic, or documentation — not merely assisted
 with trivial tasks like autocompletion of a single line, reformatting, or
 spell-checking.
 
-If in doubt, declare it as a non-trival contribution.
+If in doubt, treat it as a non-trivial contribution.
 
-### How to declare it
+### How to disclose it
 
-Add an `Assisted-by` trailer to your commit message in the format
-`Assisted-by: {agent}:{model}`, where `{agent}` is the tool or interface
-you used and `{model}` is the specific underlying model. Always include the
-model name and version where known, so that the declaration is meaningful:
+Add a small paragraph (one sentence or two should suffice) describing what
+kind of assistance you used, and to what degree the submitted changes were
+generated versus written by humans (vague terms like "mostly", "equally"
+are acceptable).
 
-```
-Assisted-by: Claude:claude-sonnet-4-6
-Assisted-by: ChatGPT:gpt-4o
-Assisted-by: GitHub Copilot:gpt-4.1
-```
+Example 1:
 
-A commit may have more than one `Assisted-by` trailer if multiple tools
-were used.
+> Generated with the use of an LLM, following detailed prompts to tell the
+> agent what needs to be done and how.
+
+Example 2:
+
+> Generated with the use of an LLM, following a prompt with a rough idea,
+> and thorough reviews and modifications of the result.
+
+We also accept more thorough descriptions, citations of prompts, or summaries
+of a series of prompts for a more complex conversation with the agent.
 
 ### Where to put it
 
-[Trailers](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-trailer)
-go at the end of the commit message, separated from the body by a blank line:
-
-```
-Fix memory leak in EVP_PKEY handling
-
-Rewrite the cleanup path in evp_pkey_free() to correctly release
-resources when an error occurs during initialisation.
-
-Assisted-by: Claude:claude-sonnet-4-6
-```
+A short description goes into the PR description.  A longer description is
+better placed in a follow-up comment.
 
 ---
 
@@ -130,15 +126,15 @@ output, and be accountable for what is submitted.
 
 | Situation | What you must do |
 |---|---|
-| AI tool used to write non-trivial parts of the submission | Add `Assisted-by` trailer; have signed the new CLA |
+| AI tool used to write non-trivial parts of the submission | Add a description in the PR, either in the PR description or as a separate PR comment |
 | AI only used to help with trivial tasks (e.g. single-line completion, spell-check) | No special action required |
-| Unsure whether the contribution is "non-trivial" | Declare it anyway |
+| Unsure whether the contribution is "non-trivial" | Disclose it anyway |
 
 ---
 
 ## Questions
 
-If you are unsure whether your use of AI tools requires declaration, or if you
+If you are unsure whether your use of AI tools requires a disclosure, or if you
 have questions about the CLA, please ask in the
 [OpenSSL GitHub Discussions Q&A forum](https://github.com/openssl/openssl/discussions/categories/q-a)
 before submitting.
